@@ -1,0 +1,18 @@
+[Unit]
+Description=Джарвис — голосовой ассистент
+After=pipewire.service wireplumber.service graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/jarvis/bin/jarvis run
+Restart=on-failure
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+Environment=YDOTOOL_SOCKET=/tmp/.ydotool_socket
+Environment=PATH=%h/.local/bin:%h/.npm-global/bin:/usr/local/bin:/usr/bin:/bin
+# CPU-модели (GigaAM, Silero) — не мешаем играм и браузеру
+Nice=5
+
+[Install]
+WantedBy=graphical-session.target

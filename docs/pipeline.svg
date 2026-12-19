@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<rect width="900" height="330" rx="14" fill="#16181c"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#8a8d93"/></marker><marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#27b5c4"/></marker></defs>
+<rect x="20" y="50" width="150" height="70" rx="10" fill="#24272d"/>
+<text x="32" y="78" font-size="15" font-weight="600" fill="#e8e6e1">Microphone</text>
+<text x="32" y="98" font-size="12" fill="#e8e6e1" opacity=".8">PipeWire, 16 kHz</text>
+<rect x="200" y="50" width="170" height="70" rx="10" fill="#24272d"/>
+<text x="212" y="78" font-size="15" font-weight="600" fill="#e8e6e1">Wake word</text>
+<text x="212" y="98" font-size="12" fill="#e8e6e1" opacity=".8">Vosk spotter, then</text>
+<text x="212" y="113" font-size="12" fill="#e8e6e1" opacity=".8">GigaAM re-check</text>
+<rect x="400" y="50" width="160" height="70" rx="10" fill="#24272d"/>
+<text x="412" y="78" font-size="15" font-weight="600" fill="#e8e6e1">End of phrase</text>
+<text x="412" y="98" font-size="12" fill="#e8e6e1" opacity=".8">Silero VAD, waits</text>
+<text x="412" y="113" font-size="12" fill="#e8e6e1" opacity=".8">for a real pause</text>
+<rect x="590" y="50" width="140" height="70" rx="10" fill="#24272d"/>
+<text x="602" y="78" font-size="15" font-weight="600" fill="#e8e6e1">Speech to text</text>
+<text x="602" y="98" font-size="12" fill="#e8e6e1" opacity=".8">GigaAM v3, ~0.3 s</text>
+<rect x="760" y="50" width="120" height="70" rx="10" fill="#24272d"/>
+<text x="772" y="78" font-size="15" font-weight="600" fill="#e8e6e1">Fast path</text>
+<text x="772" y="98" font-size="12" fill="#e8e6e1" opacity=".8">time, volume,</text>
+<text x="772" y="113" font-size="12" fill="#e8e6e1" opacity=".8">music, light</text>
+<rect x="590" y="200" width="140" height="70" rx="10" fill="#27b5c4"/>
+<text x="602" y="228" font-size="15" font-weight="600" fill="#16181c">Brain</text>
+<text x="602" y="248" font-size="12" fill="#16181c" opacity=".8">Claude Code session</text>
+<text x="602" y="263" font-size="12" fill="#16181c" opacity=".8">or Groq, Gemini</text>
+<rect x="400" y="200" width="160" height="70" rx="10" fill="#24272d"/>
+<text x="412" y="228" font-size="15" font-weight="600" fill="#e8e6e1">Tools</text>
+<text x="412" y="248" font-size="12" fill="#e8e6e1" opacity=".8">apps, web, weather,</text>
+<text x="412" y="263" font-size="12" fill="#e8e6e1" opacity=".8">memory, delegate</text>
+<rect x="200" y="200" width="170" height="70" rx="10" fill="#24272d"/>
+<text x="212" y="228" font-size="15" font-weight="600" fill="#e8e6e1">Voice</text>
+<text x="212" y="248" font-size="12" fill="#e8e6e1" opacity=".8">Supertonic / Silero,</text>
+<text x="212" y="263" font-size="12" fill="#e8e6e1" opacity=".8">sentence by sentence</text>
+<rect x="20" y="200" width="150" height="70" rx="10" fill="#24272d"/>
+<text x="32" y="228" font-size="15" font-weight="600" fill="#e8e6e1">Speakers</text>
+<text x="32" y="248" font-size="12" fill="#e8e6e1" opacity=".8"></text>
+<path d="M170 85L198 85" stroke="#8a8d93" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<path d="M370 85L398 85" stroke="#8a8d93" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<path d="M560 85L588 85" stroke="#8a8d93" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<path d="M730 85L758 85" stroke="#8a8d93" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<path d="M660 120L660 198" stroke="#8a8d93" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<path d="M590 235L562 235" stroke="#8a8d93" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<path d="M400 235L372 235" stroke="#8a8d93" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<path d="M200 235L172 235" stroke="#8a8d93" stroke-width="2.2" fill="none" marker-end="url(#a)"/>
+<path d="M95 270V300H285V272" stroke="#27b5c4" stroke-width="2.2" fill="none" stroke-dasharray="5 4" marker-end="url(#b)"/>
+<text x="300" y="296" font-size="12" fill="#27b5c4">barge-in: echo-cancelled mic (WebRTC AEC) hears you over its own voice</text>
+<text x="20" y="32" font-size="13" fill="#8a8d93">one turn, left to right; the first sentence is spoken while the model is still writing the rest</text>
+</svg>

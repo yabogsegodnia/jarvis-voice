@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# jarvis-fix "<жалоба>" — голосовое «скинь логи Клоду»: Claude Code читает свежий лог Джарвиса,
+# правит код в ~/jarvis, тесты обязаны пройти — тогда коммит, перезапуск и голосовой итог;
+# не прошли — правки уходят в git stash, Джарвис говорит, что не вышло.
+# Запускается через systemd-run, поэтому переживает перезапуск самого Джарвиса.
+set -u
+cd "$HOME/jarvis" || exit 1
+complaint="${1:-владелец недоволен последним разговором}"
+ts=$(date +%Y%m%d-%H%M%S)
+dir="logs/fix/$ts"; mkdir -p "$dir"
+say() { "$HOME/jarvis/bin/jarvis" ctl say "$1" >/dev/null 2>&1 || notify-send "Джарвис" "$1"; }
+
+exec 9>"$HOME/jarvis/logs/fix/.lock"
+if ! flock -n 9; then say "Клод ещё работает над прошлой жалобой."; exit 0; fi
+
+# свежий кусок лога без длинных трейсбеков в начале
+tail -n 300 "$HOME/.local/share/jarvis/jarvis.log" > "$dir/log.txt"
+printf '%s\n' "$complaint" > "$dir/complaint.txt"
+
+if [ -n "$(git status --porcelain -- jarvis tests bin)" ]; then
+  git add -A jarvis tests bin && git commit -qm "chore: состояние перед jarvis-fix $ts"
+fi
+before=$(git rev-parse HEAD)
+
+prompt="Ты чинишь голосового ассистента Джарвис (этот репозиторий, ~/jarvis; устройство — README.md).
+Владелец только что сказал голосом, что не так: «$complaint».
+Свежий лог работы: $dir/log.txt (в строках 📝 — что распознано, 🔧 — вызовы инструментов, ⏱ — что он ответил и за сколько).
+Найди в логе этот случай, пойми причину и исправь логику в коде (jarvis/*.py) — не ограничивайся промптом, если дело в коде.
+Правила: минимальная правка; для бага — тест в tests/; затем .venv/bin/python -m pytest -q должен пройти.
+Не трогай секреты (~/.config/jarvis/secrets.env), модели и systemd. Не коммить — это сделает скрипт.
+Последней строкой ответа — итог для озвучки: одно-два коротких предложения по-русски, без markdown, начиная с «ИТОГ:»."
+
+timeout 1200 claude -p "$prompt" \
+  --permission-mode acceptEdits \
+  --allowedTools "Read" "Edit" "Write" "Glob" "Grep" "Bash(.venv/bin/python -m pytest:*)" "Bash(git diff:*)" "Bash(git status:*)" "Bash(grep:*)" "Bash(sed -n:*)" \
+  > "$dir/claude.txt" 2>&1
+rc=$?
+summary=$(grep -o 'ИТОГ:.*' "$dir/claude.txt" | tail -1 | sed 's/^ИТОГ:[[:space:]]*//')
+
+if [ -z "$(git status --porcelain -- jarvis tests)" ]; then
+  say "Клод посмотрел лог, но ничего не изменил. ${summary:-}"; exit 0
+fi
+if [ $rc -ne 0 ] || ! .venv/bin/python -m pytest -q > "$dir/pytest.txt" 2>&1; then
+  git stash push -q -u -m "jarvis-fix $ts: тесты не прошли" -- jarvis tests
+  say "Клод не справился: тесты не прошли, правки отложены. Подробности в папке логов."; exit 1
+fi
+git add -A jarvis tests && git commit -qm "fix: голосовая жалоба — $complaint" -m "$summary" -m "jarvis-fix $ts"
+git diff "$before" HEAD > "$dir/diff.patch"
+systemctl --user restart jarvis
+sleep 12
+say "Готово, Клод исправил. ${summary:-}"

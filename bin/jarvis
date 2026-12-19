@@ -1,0 +1,3 @@
+#!/bin/sh
+# Обёртка: jarvis run | chat | ask | say | inject | ctl | doctor
+exec env PYTHONPATH="$HOME/jarvis" "$HOME/jarvis/.venv/bin/python" -m jarvis "$@"

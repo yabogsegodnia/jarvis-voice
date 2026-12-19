@@ -1,0 +1,9 @@
+[Unit]
+Description=Джарвис — раз в час проверять, пора ли разбирать разговоры
+
+[Timer]
+OnCalendar=hourly
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

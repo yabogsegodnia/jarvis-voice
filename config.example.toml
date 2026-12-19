@@ -1,0 +1,24 @@
+# Copy to ~/.config/jarvis/config.toml. Every field of jarvis/config.py can go here.
+city = "Берлин"
+latitude = 52.52
+longitude = 13.40
+timezone = "Europe/Berlin"
+address = "сэр"                 # how Jarvis addresses you in canned phrases; "" for none
+
+# input_device = "USB Microphone"   # sounddevice name or index; default: the system microphone
+# wake_words = ["джарвис", "джервис"]
+
+tts_engines = ["supertonic", "silero"]
+supertonic_voice = "M2"         # M1-M5
+sound_theme = "butler"          # butler | drop | bell | wood | classic
+
+brain = "claude"                # claude: a persistent Claude Code session; groq: the Groq/Gemini chain
+claude_brain_model = "haiku"
+claude_model = "sonnet"         # delegated tasks
+claude_bg_model = "opus"        # background tasks
+
+# Three claps at the desk run this command (empty = off), e.g. lock the screen:
+# clap_cmd = "loginctl lock-session"
+
+# Optional: a phone or another machine as a second-room microphone (16 kHz mono s16le on stdout):
+# hall_cmd = "ssh phone parec --format=s16le --rate=16000 --channels=1"
